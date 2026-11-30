@@ -3,7 +3,8 @@
 App que mostra os preços dos mercados de Taubaté e onde cada produto está mais barato.
 
 - **Mercados com loja online:** Tenda (filial de Taubaté), Shibata (Av. Bandeirantes), Semar (Taubaté I · Vila Iapi),
-  Pão de Açúcar (Av. Independência) e Atacadão (Av. Dom Pedro I).
+  Pão de Açúcar (Av. Independência), Atacadão (Av. Dom Pedro I), Carrefour Hiper (Av. Charles Schnneider) e Tauste (loja de Taubaté).
+  O Tauste autorizou o uso por telefone, sem fins comerciais (o app de Taubaté não tem anúncios).
 - **Só encarte:** Max Atacadista (Av. dos Imigrantes) e Assaí.
 - **Quando atualiza:** sozinho na nuvem do GitHub, por volta das 7h, 12h e 18h. Não usa o PC.
 - **Link do app:** https://jpjao26-debug.github.io/ondecompro-taubate/

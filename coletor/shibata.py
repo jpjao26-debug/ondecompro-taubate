@@ -190,7 +190,7 @@ def coletar(limite_paginas=None):
                 for jeito in (("spa", "recarregar") if pagina % 20 != 1 else ("recarregar",)):
                     try:
                         with pg.expect_response(
-                            lambda r: "/centro_distribuicao/20/" in r.url and alvo in r.url, timeout=30000,
+                            lambda r: "/centro_distribuicao/" in r.url and alvo in r.url, timeout=30000,
                         ) as resp:
                             if jeito == "spa":
                                 # troca de página dentro do próprio site (como ao clicar), sem recarregar tudo

@@ -24,7 +24,7 @@ ADSENSE_ID = ""
 POLITICA_DATA = "28/11/2026"
 
 # mercados com loja online (entram na compra do mês); Max e Assaí só têm encarte
-MERCADOS_CESTA = ["tenda", "shibata", "semar", "pao", "atacadao"]
+MERCADOS_CESTA = ["tenda", "shibata", "semar", "pao", "atacadao", "carrefour", "tauste"]
 SO_ENCARTE = {"max": "Max", "assai": "Assaí"}
 
 # itens da compra do mês: (nome na tabela, padrão no nome do produto, tamanho, unidade, palavras proibidas)
@@ -442,7 +442,7 @@ def _html_resumo(snap, nomes, arquivo, atual, anteriores):
     rotulo = "Atualizado em" if atual else "Preços de"
     corpo = (f"    <h1>{esc(titulo)}</h1>\n    <p class=\"nota\">{rotulo} {esc(_ddmm(snap['data']))} · semana de {ini} a {fim}</p>\n    "
              + "\n    ".join(partes) + "\n")
-    desc = (f"Compra do mês em {CIDADE} somada no Tenda, Shibata, Semar, Pão de Açúcar e Atacadão: veja onde ficou mais barato"
+    desc = (f"Compra do mês em {CIDADE} somada no Tenda, Shibata, Semar, Pão de Açúcar, Atacadão, Carrefour e Tauste: veja onde ficou mais barato"
             + ("" if atual else f" na semana de {ini} a {fim}") + ".")
     return moldura(arquivo, "Resumo da semana" if atual else titulo, desc, corpo)
 

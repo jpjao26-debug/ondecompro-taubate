@@ -12,6 +12,8 @@ MERCADOS = {
     "semar": {"nome": "Semar", "cor": "#d71920", "obs": "loja Taubaté I · Vila Iapi"},
     "pao": {"nome": "Pão de Açúcar", "cor": "#3c8d2f", "obs": "loja Av. Independência"},
     "atacadao": {"nome": "Atacadão", "cor": "#f47920", "obs": "loja Av. Dom Pedro I"},
+    "carrefour": {"nome": "Carrefour", "cor": "#1c4fa1", "obs": "Hiper · Av. Charles Schnneider"},
+    "tauste": {"nome": "Tauste", "cor": "#e2001a", "obs": "loja de Taubaté"},
     "max": {"nome": "Max", "cor": "#c8102e", "obs": "só encarte · Av. dos Imigrantes"},
     "assai": {"nome": "Assaí", "cor": "#ff6b00", "obs": "só encarte"},
 }
