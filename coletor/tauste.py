@@ -44,18 +44,20 @@ query ($cat: String!, $pag: Int!, $n: Int!) {
 
 
 def _consultar(s, cat, pagina):
+    motivo = "sem resposta"
     for tentativa in range(4):
         try:
             r = s.post(GRAPHQL, json={"query": CONSULTA, "variables": {"cat": str(cat), "pag": pagina, "n": POR_PAGINA}},
                        timeout=90)
+            motivo = f"HTTP {r.status_code}: {r.text[:200]!r}"
             if r.status_code == 200:
                 j = r.json()
                 if j.get("data") and j["data"].get("products"):
                     return j["data"]["products"]
-        except (requests.RequestException, ValueError):
-            pass
+        except (requests.RequestException, ValueError) as e:
+            motivo = f"{type(e).__name__}: {str(e)[:200]}"
         time.sleep(3 * (2 ** tentativa))
-    raise RuntimeError(f"Tauste: consulta falhou (departamento {cat}, página {pagina})")
+    raise RuntimeError(f"Tauste: consulta falhou (departamento {cat}, página {pagina}) — {motivo}")
 
 
 def _item(d, depto):
@@ -92,7 +94,7 @@ def _item(d, depto):
 def coletar(limite_paginas=None):
     s = sessao()
     s.headers.update({"Content-Type": "application/json", "Store": LOJA})
-    produtos, vistos = [], set()
+    produtos, vistos, erro = [], set(), None
     for cat, nome in DEPARTAMENTOS.items():
         antes, pagina, total = len(produtos), 1, 1
         try:
@@ -109,8 +111,11 @@ def coletar(limite_paginas=None):
                 pagina += 1
                 time.sleep(PAUSA)
         except RuntimeError as e:
-            log(str(e))
+            erro = str(e)
+            log(erro)
         log(f"Tauste · {nome}: +{len(produtos) - antes} (total {len(produtos)})")
+    if not produtos:
+        raise RuntimeError(erro or "Tauste: nenhum produto")
     return produtos
 
 
