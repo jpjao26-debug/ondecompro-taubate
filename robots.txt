@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jpjao26-debug.github.io/ondecompro-taubate/sitemap.xml
